@@ -1,0 +1,22 @@
+[package]
+name = "J4OS"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[workspace]
+members = [
+    "kernel",
+    "os"
+]
+
+[[bin]]
+name = "J4OS"
+path = "kernel/src/main.rs"
+
+[build-dependencies]
+bootloader = "0.11.12"
+kernel = { path = "kernel", artifact = "bin", target = "x86_64-j4os.json" }
+
+[dependencies]
+bootloader_api = "0.11.12"

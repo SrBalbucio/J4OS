@@ -1,0 +1,21 @@
+[package]
+name = "kernel"
+version = "0.1.0"
+edition = "2024"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+
+[[bin]]
+name = "j4os_kernel"
+test = false
+bench = false
+path = "src/main.rs"
+
+[dependencies]
+#os = { path = "../os" }
+#vga = { version = "0.2.9", default-features = false }
+bootloader_api = "0.11.12"
